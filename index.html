@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Gaming Info Hub</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0a0a0a;
+        color: white;
+    }
+
+    header {
+        background: #111;
+        padding: 20px;
+        text-align: center;
+        color: #00eaff;
+        font-size: 36px;
+        font-weight: bold;
+        border-bottom: 3px solid #00eaff;
+    }
+
+    .search-box {
+        text-align: center;
+        margin: 30px;
+    }
+
+    input {
+        width: 60%;
+        padding: 15px;
+        font-size: 18px;
+        border: 2px solid #00eaff;
+        background: #111;
+        color: #00eaff;
+        border-radius: 8px;
+    }
+
+    .game-card {
+        width: 80%;
+        margin: 30px auto;
+        background: rgba(0,0,0,0.75);
+        border: 2px solid #00eaff;
+        border-radius: 15px;
+        padding: 20px;
+        display: none;
+    }
+
+    .game-title {
+        font-size: 40px;
+        color: #00eaff;
+    }
+
+    .game-info {
+        margin-top: 15px;
+        line-height: 1.9;
+        font-size: 18px;
+    }
+
+    .description {
+        margin-top: 10px;
+        font-size: 17px;
+        opacity: 0.9;
+    }
+
+    .bg-image {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background-size: cover;
+        background-position: center;
+        filter: blur(7px) brightness(40%);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="bg-image" id="bg"></div>
+
+<header>⚡ ULTIMATE GAMING INFO DATABASE ⚡</header>
+
+<div class="search-box">
+    <input id="searchInput" placeholder="Search any game… example: GTA 5, Fortnite, RDR2">
+</div>
+
+<div class="game-card" id="gameCard">
+    <div class="game-title" id="gameTitle"></div>
+    <div class="game-info" id="gameInfo"></div>
+    <div class="description" id="gameDesc"></div>
+</div>
+
+<script>
+// =========================================================
+// 🔥 BIG EXPANDED GAME DATABASE (FULL DESCRIPTIONS INCLUDED)
+// =========================================================
+
+const games = {
+
+    "gta 5": {
+        title: "Grand Theft Auto V",
+        release: "2013",
+        size: "95 GB",
+        ram: "8 GB",
+        price: "$29",
+        genre: "Open World, Action, Crime",
+        dev: "Rockstar North",
+        pub: "Rockstar Games",
+        platforms: "PC, PS3–PS5, Xbox 360–Series X/S",
+        rec: "CPU: i5 / GPU: GTX 1050 Ti / RAM: 8GB",
+        description:
+        "An open-world action game set in Los Santos. Play as Michael, Trevor, and Franklin in a story full of heists, gangs, and chaos. Includes GTA Online with constant updates.",
+        background: "https://wallpapercave.com/wp/wp1822726.jpg"
+    },
+
+    "red dead redemption 2": {
+        title: "Red Dead Redemption 2",
+        release: "2018",
+        size: "150 GB",
+        ram: "12 GB",
+        price: "$59",
+        genre: "Open World, Adventure, Western",
+        dev: "Rockstar Studios",
+        pub: "Rockstar Games",
+        platforms: "PC, PS4, Xbox One",
+        rec: "CPU: i7 / GPU: GTX 1660 / RAM: 12GB",
+        description:
+        "An epic western story following Arthur Morgan in a dying outlaw world. Massive open world, deep storytelling, and realistic detail. Considered one of the greatest games ever made.",
+        background: "https://wallpapercave.com/wp/wp4210712.jpg"
+    },
+
+    "efootball": {
+        title: "E-Football",
+        release: "2021",
+        size: "50 GB",
+        ram: "8 GB",
+        price: "Free",
+        genre: "Sports, Football",
+        dev: "Konami",
+        pub: "Konami",
+        platforms: "PC, PS4, PS5, Xbox",
+        rec: "CPU: i5 / GPU: GTX 960",
+        description:
+        "Konami’s free football game with realistic physics, online matches, updated teams, and seasonal events. Replaces the PES series.",
+        background: "https://wallpapercave.com/wp/wp6606344.jpg"
+    },
+
+    "gta 4": {
+        title: "Grand Theft Auto IV",
+        release: "2008",
+        size: "22 GB",
+        ram: "2–4 GB",
+        price: "$20",
+        genre: "Open World, Crime, Action",
+        dev: "Rockstar North",
+        pub: "Rockstar Games",
+        platforms: "PC, PS3, Xbox 360",
+        rec: "CPU: Core 2 Duo / GPU: 512MB",
+        description:
+        "Follow Niko Bellic in Liberty City as he struggles with crime, betrayal, and survival. A realistic and darker GTA story.",
+        background: "https://wallpapercave.com/wp/wp1812854.jpg"
+    },
+
+    "fortnite": {
+        title: "Fortnite",
+        release: "2017",
+        size: "40 GB",
+        ram: "8 GB",
+        price: "Free",
+        genre: "Battle Royale, Shooter",
+        dev: "Epic Games",
+        pub: "Epic Games",
+        platforms: "PC, PlayStation, Xbox, Switch, Mobile",
+        rec: "CPU: i5 / GPU: GTX 960",
+        description:
+        "A fast-paced battle royale with building mechanics, constant events, new seasons, and a huge global player base.",
+        background: "https://wallpapercave.com/wp/wp4671372.jpg"
+    },
+
+    "minecraft": {
+        title: "Minecraft",
+        release: "2011",
+        size: "1 GB",
+        ram: "4 GB",
+        price: "$29",
+        genre: "Survival, Sandbox",
+        dev: "Mojang",
+        pub: "Mojang",
+        platforms: "PC, Consoles, Mobile",
+        rec: "CPU: Any Dual-Core / GPU: Any",
+        description:
+        "The best-selling game ever. Build, survive, mine, craft, and explore infinite randomly generated worlds.",
+        background: "https://wallpapercave.com/wp/wp7631532.jpg"
+    },
+
+    "valorant": {
+        title: "Valorant",
+        release: "2020",
+        size: "23 GB",
+        ram: "8 GB",
+        price: "Free",
+        genre: "FPS, Tactical Shooter",
+        dev: "Riot Games",
+        pub: "Riot Games",
+        platforms: "PC",
+        rec: "CPU: i5 / GPU: GTX 1050",
+        description:
+        "A tactical shooter with unique agents, abilities, ranked competition, and esports leagues.",
+        background: "https://wallpapercave.com/wp/wp6607877.jpg"
+    },
+
+    "pubg": {
+        title: "PUBG",
+        release: "2017",
+        size: "40 GB",
+        ram: "8 GB",
+        price: "Free",
+        genre: "Battle Royale, Shooting",
+        dev: "Krafton",
+        pub: "Krafton",
+        platforms: "PC, Mobile, Consoles",
+        rec: "CPU: i5 / GPU: GTX 960",
+        description:
+        "One of the original battle royale games featuring realistic gunplay, vehicles, squad fights, and massive maps.",
+        background: "https://wallpapercave.com/wp/wp5004636.jpg"
+    },
+
+    "apex legends": {
+        title: "Apex Legends",
+        release: "2019",
+        size: "80 GB",
+        ram: "8 GB",
+        price: "Free",
+        genre: "Battle Royale, Hero Shooter",
+        dev: "Respawn",
+        pub: "EA",
+        platforms: "PC, PlayStation, Xbox, Switch",
+        rec: "CPU: i5 / GPU: GTX 970",
+        description:
+        "Team-based battle royale with heroes (Legends), abilities, fast movement, and squad-focused combat.",
+        background: "https://wallpapercave.com/wp/wp4590582.jpg"
+    },
+
+    "cs2": {
+        title: "Counter-Strike 2",
+        release: "2023",
+        size: "35 GB",
+        ram: "8 GB",
+        price: "Free",
+        genre: "FPS, Tactical Shooter",
+        dev: "Valve",
+        pub: "Valve",
+        platforms: "PC",
+        rec: "CPU: i5 / GPU: GTX 1060",
+        description:
+        "The next evolution of CS:GO featuring improved graphics, new smoke mechanics, and updated competitive play.",
+        background: "https://wallpapercave.com/wp/wp11780845.jpg"
+    }
+};
+
+// =========================================================
+// 🟦 SEARCH FUNCTION
+// =========================================================
+
+const searchInput = document.getElementById("searchInput");
+const gameCard = document.getElementById("gameCard");
+const gameTitle = document.getElementById("gameTitle");
+const gameInfo = document.getElementById("gameInfo");
+const gameDesc = document.getElementById("gameDesc");
+const bg = document.getElementById("bg");
+
+searchInput.addEventListener("keyup", function () {
+    let key = searchInput.value.toLowerCase().trim();
+
+    if (games[key]) {
+        let g = games[key];
+
+        gameTitle.innerText = g.title;
+        gameInfo.innerHTML =
+            `📅 Release: ${g.release}<br>` +
+            `💾 Install Size: ${g.size}<br>` +
+            `🧠 RAM Needed: ${g.ram}<br>` +
+            `💲 Price: ${g.price}<br>` +
+            `🎮 Genre: ${g.genre}<br>` +
+            `🏢 Developer: ${g.dev}<br>` +
+            `🏢 Publisher: ${g.pub}<br>` +
+            `🖥 Platforms: ${g.platforms}<br>` +
+            `⚙ Recommended Specs: ${g.rec}<br>`;
+
+        gameDesc.innerHTML = `<b>📘 Description:</b><br>${g.description}`;
+
+        bg.style.backgroundImage = `url('${g.background}')`;
+        gameCard.style.display = "block";
+
+    } else {
+        gameCard.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
